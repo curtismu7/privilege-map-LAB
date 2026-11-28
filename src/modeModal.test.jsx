@@ -48,7 +48,7 @@ describe("Real-or-mock modal", () => {
     fireEvent.click(screen.getByTestId("mode-modal-ok"));
     expect(document.querySelector(".banner")).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: /^Present/ }));
-    expect(await screen.findByText("Step one")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Step one" })).toBeInTheDocument();
     expect(document.querySelector(".banner")).toBeNull();
     expect(fs.existsSync(new URL("./components/Banner.jsx", import.meta.url))).toBe(false);
   });
