@@ -4,7 +4,7 @@ Each `##` heading is one presenter step. Presenter mode shows them in order. Nam
 
 ## This is simulated
 
-Start with the banner. Everything on this page is documentation and simulation. There is no tenant behind it, no credential, and nothing leaves this machine. The Live button is off because this app has nothing to go live against. If a customer asks "is that your tenant", the answer is no.
+Start with the Mock modal. Everything on this page is documentation and simulation. There is no tenant behind it, no credential, and nothing leaves this machine. The Live button is off because this app has nothing to go live against. If a customer asks "is that your tenant", the answer is no.
 
 ## Start with the whole journey
 

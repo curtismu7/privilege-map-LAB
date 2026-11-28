@@ -5,11 +5,16 @@ import StoriesPage from './pages/StoriesPage.jsx';
 import TopMenu, { applyFontSize } from './top-menu/TopMenu.jsx';
 import ShelfLink from "./components/ShelfLink.jsx";
 import VerifyMark from "./components/VerifyMark.jsx";
-import Banner from './components/Banner.jsx';
+import ModeModal from './mode-modal/ModeModal.jsx';
 import Presenter from './components/Presenter.jsx';
 import { PAGES } from './data/pages.js';
 import { getJson, postJson } from './api.js';
 import PrivilegeCheck from "./privilege-check/PrivilegeCheck";
+
+// The Real-or-mock modal (shared/mode-modal) says what the old simulation banner said. This app is Mock only (the server refuses Live), so the mode is fixed.
+export const MODE_LINES = {
+  mock: 'Simulated: the diagrams and walk-throughs are drawn from documentation and owner tests. No tenant is connected and nothing leaves this machine. Anything marked "Not verified" is UNVERIFIED: check it before you present it.',
+};
 
 const NAV = [{ id: 'map', title: 'Map' }, ...PAGES, { id: 'stories', title: 'Stories' }];
 const THEME_KEY = 'privmap.theme';
@@ -147,7 +152,6 @@ export default function App() {
           ))}
         </nav>
       </header>
-      <Banner mode={info.mode} />
       <p className="note" aria-live="polite">
         {note || (info.liveAvailable ? '' : info.liveReason)}
       </p>
@@ -167,7 +171,8 @@ export default function App() {
           Reset this workspace
         </button>
       </footer>
-      {presenting ? <Presenter steps={talk} index={step} mode={info.mode} onIndex={goStep} onExit={() => setPresenting(false)} /> : null}
+      <ModeModal mode="mock" lines={MODE_LINES} storageKey="pmap-mode" />
+      {presenting ? <Presenter steps={talk} index={step} onIndex={goStep} onExit={() => setPresenting(false)} /> : null}
     </div>
   );
 }

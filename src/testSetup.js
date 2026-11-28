@@ -9,6 +9,9 @@ Object.defineProperties(HTMLElement.prototype, {
   offsetHeight: { configurable: true, get() { return 80; } },
 });
 
+// The Real-or-mock modal remembers a dismissal in sessionStorage; every test starts with the modal open again.
+afterEach(() => { try { window.sessionStorage.clear(); } catch { /* blocked */ } });
+
 if (typeof globalThis.localStorage?.clear !== "function") {
   const store = new Map();
   Object.defineProperty(globalThis, "localStorage", {
