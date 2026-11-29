@@ -55,7 +55,7 @@ If the port is taken:
 
 ## Mock and live modes
 
-The header on every page has a **Mock / Live** toggle, and the opening modal says MOCK. In mock mode nothing leaves the machine: a netguard refuses any non-loopback fetch or socket in the server process, the page's content security policy allows only this origin, and the fonts are bundled. `GET /api/netguard` runs the guard's self-test and reports the counters (`attempts`, `refused`, `sent`), which stay at zero. The test suite proves the guard by breaking it seven ways and checking that the self-test notices each one.
+The header on every page has a **Mock / Live** toggle, and the opening modal says MOCK. In mock mode nothing leaves the machine: a netguard refuses any non-loopback fetch or socket in the server process (the one exception is the configured gateway's origin, opened when you press "Run the gateway check"), the page's content security policy allows only this origin, and the fonts are bundled. `GET /api/netguard` runs the guard's self-test and reports the counters (`attempts`, `refused`, `sent`), which stay at zero. The test suite proves the guard by breaking it seven ways and checking that the self-test notices each one.
 
 The Live button is disabled and its tooltip says why. `POST /api/mode` with `live` returns 409.
 

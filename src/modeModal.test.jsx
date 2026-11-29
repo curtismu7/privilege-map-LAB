@@ -20,14 +20,13 @@ beforeEach(() => { window.location.hash = "#/stories"; stubFetch(); });
 afterEach(async () => { await act(async () => { await new Promise((r) => setTimeout(r, 50)); }); cleanup(); vi.restoreAllMocks(); });
 
 describe("Real-or-mock modal", () => {
-  it("opens on MOCK with the lab's line (what is simulated, no tenant, UNVERIFIED), and Got it closes it for the session", async () => {
+  it("opens on MOCK with the lab's line (what is simulated, the one gateway exception, UNVERIFIED), and Got it closes it for the session", async () => {
     const { unmount } = await mount();
     const modal = screen.getByTestId("mode-modal");
     expect(modal).toHaveAttribute("data-mode", "mock");
     expect(modal).toHaveTextContent("MOCK");
     expect(modal.textContent).toContain(MODE_LINES.mock);
-    expect(modal.textContent).toMatch(/no tenant is connected/);
-    expect(modal.textContent).toMatch(/Run the gateway check.*real call through a Privilege gateway/);
+    expect(modal.textContent).toMatch(/Nothing leaves this machine, except "Run the gateway check", which calls a Privilege gateway only when you have configured one/);
     expect(modal.textContent).toMatch(/UNVERIFIED/);
     fireEvent.click(screen.getByTestId("mode-modal-ok"));
     expect(screen.queryByTestId("mode-modal")).toBeNull();
