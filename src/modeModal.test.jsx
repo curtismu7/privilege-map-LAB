@@ -26,7 +26,8 @@ describe("Real-or-mock modal", () => {
     expect(modal).toHaveAttribute("data-mode", "mock");
     expect(modal).toHaveTextContent("MOCK");
     expect(modal.textContent).toContain(MODE_LINES.mock);
-    expect(modal.textContent).toMatch(/No tenant is connected and nothing leaves this machine/);
+    expect(modal.textContent).toMatch(/no tenant is connected/);
+    expect(modal.textContent).toMatch(/Run the gateway check.*real call through a Privilege gateway/);
     expect(modal.textContent).toMatch(/UNVERIFIED/);
     fireEvent.click(screen.getByTestId("mode-modal-ok"));
     expect(screen.queryByTestId("mode-modal")).toBeNull();

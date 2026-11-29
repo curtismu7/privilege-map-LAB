@@ -13,7 +13,7 @@ import PrivilegeCheck from "./privilege-check/PrivilegeCheck";
 
 // The Real-or-mock modal (shared/mode-modal) says what the old simulation banner said. This app is Mock only (the server refuses Live), so the mode is fixed.
 export const MODE_LINES = {
-  mock: 'Simulated: the diagrams and walk-throughs are drawn from documentation and owner tests. No tenant is connected and nothing leaves this machine. Anything marked "Not verified" is UNVERIFIED: check it before you present it.',
+  mock: 'Simulated: the diagrams and walk-throughs are drawn from documentation and owner tests, and no tenant is connected. Nothing leaves this machine, except that "Run the gateway check" makes one real call through a Privilege gateway when you have configured one. Anything marked "Not verified" is UNVERIFIED: check it before you present it.',
 };
 
 const NAV = [{ id: 'map', title: 'Map' }, ...PAGES, { id: 'stories', title: 'Stories' }];
