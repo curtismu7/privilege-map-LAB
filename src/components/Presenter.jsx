@@ -1,8 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import Banner from './Banner.jsx';
 
-// Presenter mode (rule 3): the talk track as full-screen steps. The banner stays visible. Escape leaves.
-export default function Presenter({ steps, index, mode, onIndex, onExit }) {
+// Presenter mode (rule 3): the talk track as full-screen steps. Escape leaves.
+export default function Presenter({ steps, index, onIndex, onExit }) {
   const nextRef = useRef(null);
   const step = steps[index];
 
@@ -21,7 +20,6 @@ export default function Presenter({ steps, index, mode, onIndex, onExit }) {
   return (
     <div className="presenter" role="dialog" aria-modal="true" aria-labelledby="presenter-title">
       <div className="presenter__inner">
-        <Banner mode={mode} />
         <p className="presenter__count">
           Step {index + 1} of {steps.length}
         </p>

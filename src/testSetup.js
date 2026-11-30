@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom/vitest";
+import { afterEach } from "vitest";
 
 // React Flow measures the DOM; jsdom has no layout, so give it the few browser APIs it reads.
 class RO { observe() {} unobserve() {} disconnect() {} }
@@ -8,6 +9,9 @@ Object.defineProperties(HTMLElement.prototype, {
   offsetWidth: { configurable: true, get() { return 200; } },
   offsetHeight: { configurable: true, get() { return 80; } },
 });
+
+// The Real-or-mock modal remembers a dismissal in sessionStorage; every test starts with the modal open again.
+afterEach(() => { try { window.sessionStorage.clear(); } catch { /* blocked */ } });
 
 if (typeof globalThis.localStorage?.clear !== "function") {
   const store = new Map();
