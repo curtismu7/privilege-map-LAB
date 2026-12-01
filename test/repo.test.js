@@ -93,6 +93,7 @@ test('no machine paths, outside links or EC key generation in the source', () =>
     const rel = path.relative(ROOT, f);
     if (rel.startsWith('test/')) continue; // tests name the patterns they forbid
     if (rel.startsWith('src/diagram-kit/')) continue; // vendored byte for byte; its integrity is the diagram-kit.sha256 pin, and its own tests use example URLs
+    if (/^src\/(top-menu|mode-modal|privilege-check|floating-dialog)\//.test(rel)) continue; // vendored, hash-pinned components (TopMenu's Postman button legitimately references raw.githubusercontent)
     const text = fs.readFileSync(f, 'utf8');
     assert.doesNotMatch(text, /\/Users\/|\/home\/[a-z]/, `${rel} has a machine path`);
     if (/^(src|index\.html)/.test(rel)) assert.doesNotMatch(text, /https?:\/\/(?!127\.0\.0\.1|localhost)/, `${rel} links outside this machine`);

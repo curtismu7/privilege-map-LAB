@@ -42,6 +42,8 @@ function reachable(from, next) {
  *   { id, label, sub, group: { key, label, color } | null, repo: { name, rev } | null,
  *     sources: [{ label, text, href }],              text is "path:lines"; href is a link to that file at the pinned commit, or null
  *     outgoing / incoming: [{ id, label, arrow }],    the box at the other end and the arrow's own label (or null)
+ *     calls: [{ id, arrow, hop }],                    the API calls on this box's arrows: an edge with a `hop` (a demo-hop/1 object,
+ *                                                     already redacted by shared/hop-detail) yields one entry per direction it touches
  *     upstream, downstream }
  */
 export function boxPassport(graph, id) {
@@ -65,6 +67,9 @@ export function boxPassport(graph, id) {
     sources: (n.sources ?? []).map((s) => ({ label: s.label || null, text: sourceLabel(s), href: sourceHref(graph.repo, s) })),
     outgoing: graph.edges.filter((e) => e.source === id && by.has(e.target)).map((e) => link(e, e.target)),
     incoming: graph.edges.filter((e) => e.target === id && by.has(e.source)).map((e) => link(e, e.source)),
+    calls: graph.edges
+      .filter((e) => (e.source === id || e.target === id) && e.hop && by.has(e.source) && by.has(e.target))
+      .map((e) => ({ id: e.id ?? `${e.source}->${e.target}`, from: e.source, to: e.target, arrow: e.label || null, hop: e.hop })),
     upstream: reachable(id, inn), downstream: reachable(id, out),
   };
 }
@@ -119,10 +124,19 @@ const PAD_X = 7; const PAD_Y = 3;
 
 /** The four control points of the curve React Flow draws, read from its own path string ("M sx,sy C c1x,c1y c2x,c2y tx,ty"). */
 export function curveOf(from, to) {
-  const [path] = getBezierPath({ sourceX: from[0], sourceY: from[1], sourcePosition: from[2], targetX: to[0], targetY: to[1], targetPosition: to[2] });
+  const path = arrowPath({ sourceX: from[0], sourceY: from[1], sourcePosition: from[2], targetX: to[0], targetY: to[1], targetPosition: to[2] });
   const n = path.match(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g).map(Number);
   return [[n[0], n[1]], [n[2], n[3]], [n[4], n[5]], [n[6], n[7]]];
 }
+
+// A bottom-to-bottom reply detours below the boxes. The SVG edge and badge placement must use this one geometry, not two curves.
+export const DETOUR_SAG = 44;
+export const arrowEdge = ({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition }) => {
+  const under = sourcePosition === Position.Bottom && targetPosition === Position.Bottom;
+  const sag = under ? DETOUR_SAG : 0;
+  return { sourceX, sourceY: sourceY + sag, targetX, targetY: targetY + sag, sourcePosition, targetPosition };
+};
+export const arrowPath = (edge) => getBezierPath(arrowEdge(edge))[0];
 
 export const pointAt = ([p0, p1, p2, p3], t) => {
   const u = 1 - t;
